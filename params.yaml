@@ -1,0 +1,8 @@
+data:
+  test_size: 0.20
+  random_state: 42
+model:
+  cv_folds: 3
+  random_search_iterations: 8
+monitoring:
+  significance_level: 0.05

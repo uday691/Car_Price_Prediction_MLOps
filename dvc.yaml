@@ -1,0 +1,37 @@
+stages:
+  ingest:
+    cmd: python -m src.data_ingestion
+    deps:
+      - src/data_ingestion.py
+      - data/raw/car_MSRP.csv
+    outs:
+      - data/ingested/car_msrp.csv
+  preprocess:
+    cmd: python -m src.data_preprocessing
+    deps:
+      - src/data_preprocessing.py
+      - data/ingested/car_msrp.csv
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+  train:
+    cmd: python -m src.model_building
+    deps:
+      - src/model_building.py
+      - src/feature_engineering.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    outs:
+      - models/model.joblib
+    metrics:
+      - reports/model_selection.json:
+          cache: false
+  evaluate:
+    cmd: python -m src.model_evaluation
+    deps:
+      - src/model_evaluation.py
+      - models/model.joblib
+      - data/processed/test.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false

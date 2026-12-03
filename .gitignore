@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+myenv/
+.env
+.mlflow/
+mlruns/
+mlflow.db
+.dvc/cache/
+.streamlit/secrets.toml
+data/monitoring/*.csv
+.pytest_cache/
+.DS_Store

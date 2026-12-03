@@ -1,0 +1,21 @@
+{
+  "champion": "ExtraTrees",
+  "metrics": {
+    "mae": 3278.9341011634197,
+    "mse": 135595457.8119849,
+    "rmse": 11644.546269047365,
+    "r2": 0.97201387149464
+  },
+  "tuned_random_forest_metrics": {
+    "mae": 3580.650934200233,
+    "mse": 416065304.56290317,
+    "rmse": 20397.678901357947,
+    "r2": 0.9141264960640152
+  },
+  "best_params": {
+    "model__n_estimators": "250",
+    "model__min_samples_split": "2",
+    "model__min_samples_leaf": "1",
+    "model__max_depth": "30"
+  }
+}

@@ -1,0 +1,86 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.data_ingestion
+    deps:
+    - path: data/raw/car_MSRP.csv
+      hash: md5
+      md5: d186c2e236952c1a42413d6e7a9d8d80
+      size: 1487588
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: a88aea0d836c1388d5097529ae72264f
+      size: 937
+    outs:
+    - path: data/ingested/car_msrp.csv
+      hash: md5
+      md5: 29178f87704c174bd2549b06b6ab6cca
+      size: 1547636
+  preprocess:
+    cmd: python -m src.data_preprocessing
+    deps:
+    - path: data/ingested/car_msrp.csv
+      hash: md5
+      md5: 29178f87704c174bd2549b06b6ab6cca
+      size: 1547636
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: d086843536d3c232211409d22b39761d
+      size: 895
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b8927506684c2d4aa2ffb589b4c78391
+      size: 290984
+    - path: data/processed/train.csv
+      hash: md5
+      md5: d59f0a9ef45a7693282f03c6c7675503
+      size: 1166184
+  train:
+    cmd: python -m src.model_building
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b8927506684c2d4aa2ffb589b4c78391
+      size: 290984
+    - path: data/processed/train.csv
+      hash: md5
+      md5: d59f0a9ef45a7693282f03c6c7675503
+      size: 1166184
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: b943bc08da4922e158ce4eba10041c7b
+      size: 845
+    - path: src/model_building.py
+      hash: md5
+      md5: b43e91e76eccfef3c5d5fd8999c7c9ec
+      size: 8538
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 2cad40ac0937d9ff4daf00533b58f842
+      size: 72581891
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 3e44ad471dae98189dec247e790e8d59
+      size: 512
+  evaluate:
+    cmd: python -m src.model_evaluation
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b8927506684c2d4aa2ffb589b4c78391
+      size: 290984
+    - path: models/model.joblib
+      hash: md5
+      md5: 2cad40ac0937d9ff4daf00533b58f842
+      size: 72581891
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: fcd8cfa347a84a11e6ae2b77727670f1
+      size: 934
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: f0edaa1bc32f9ec1d99681263b1fdcf1
+      size: 120
